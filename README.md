@@ -106,7 +106,7 @@ This is a static web project and requires no special setup.
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/your-username/meetei-mayek-keyboard.git
+    git clone https://github.com/Okramjimmy/meetei-mayek-keyboard.git
     ```
 2.  **Navigate to the directory:**
     ```bash
