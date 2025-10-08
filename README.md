@@ -20,7 +20,7 @@ An interactive, web-based visual keyboard for typing in the Meetei Mayek (Manipu
 
 ## 🚀 Live Demo
 
-You can try the keyboard live by opening the `index.html` file in your browser.
+You can try the keyboard live by opening the `[Demo](https://meiteimayekkeyboard.okram.co.in/)` file in your browser.
 
 ## 📋 How to Use
 
