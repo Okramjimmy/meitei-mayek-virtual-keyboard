@@ -133,6 +133,46 @@
         #text-editor.english-font {
             font-family: 'Inter', sans-serif;
         }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .keyboard-container {
+                padding: 10px;
+            }
+            .key-row {
+                gap: 1vw;
+                margin-bottom: 6px;
+            }
+            .key {
+                height: 55px;
+                min-width: 20px;
+                border-bottom-width: 3px;
+                border-radius: 0.375rem;
+            }
+            .key .shift-val, .key .normal-val {
+                font-size: 1.1rem;
+            }
+            .key.shift-active .shift-val { font-size: 1.1rem; }
+            .key.shift-active .normal-val { font-size: 0.9rem; }
+            
+            .key .key-display {
+               display: none;
+            }
+            .key.special {
+                font-size: 0.65rem;
+                padding: 2px;
+            }
+            #text-editor {
+                font-size: 1.25rem;
+            }
+            h1 {
+                font-size: 1.75rem;
+            }
+            .container {
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+        }
     </style>
 </head>
 <body class="bg-gradient-to-br from-gray-50 to-blue-100 text-gray-800">
@@ -242,36 +282,53 @@
                 </div>
             </div>
 
-            <!-- Legend and Other Mappings -->
-            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Mappings & Info -->
+            <div class="mt-12 space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <section>
+                        <h3 class="text-xl font-semibold mb-3">Legend</h3>
+                        <ul class="list-disc list-inside bg-white p-4 rounded-lg shadow-sm border h-full">
+                            <li>Large Character = Current active character</li>
+                            <li>Small Character = Inactive character (Press Shift or Caps Lock to switch)</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h3 class="text-xl font-semibold mb-3">Other Symbols</h3>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border h-full flex items-center">
+                             <p><span class="font-bold text-lg">Apun</span> (for joining consonants): <span class="meetei-mayek-font text-2xl align-middle">꯭</span> <span class="font-mono text-xl bg-gray-200 px-2 py-1 rounded">Shift + -</span></p>
+                        </div>
+                    </section>
+                </div>
                 <section>
-                    <h3 class="text-xl font-semibold mb-3">Legend</h3>
-                    <ul class="list-disc list-inside bg-white p-4 rounded-lg shadow-sm border">
-                        <li>Large Character = Current active character</li>
-                        <li>Small Character = Inactive character (Press Shift or Caps Lock to switch)</li>
-                    </ul>
+                    <h3 class="text-xl font-semibold mb-3">Cheitap Mayek (Vowel Signs & Nung)</h3>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center meetei-mayek-font text-2xl">
+                            <p class="p-2 bg-gray-100 rounded" title="Key: a">ꯥ</p>
+                            <p class="p-2 bg-gray-100 rounded" title="Key: e">ꯦ</p>
+                            <p class="p-2 bg-gray-100 rounded" title="Key: u">ꯨ</p>
+                            <p class="p-2 bg-gray-100 rounded" title="Key: i">ꯤ</p>
+                            <p class="p-2 bg-gray-100 rounded" title="Key: Shift+e">ꯩ</p>
+                            <p class="p-2 bg-gray-100 rounded" title="Key: o">ꯣ</p>
+                            <p class="p-2 bg-gray-100 rounded" title="Key: Shift+o">ꯧ</p>
+                            <p class="p-2 bg-gray-100 rounded" title="Key: q">ꯪ</p>
+                        </div>
+                    </div>
                 </section>
                 <section>
-                    <h3 class="text-xl font-semibold mb-3">Other Symbols</h3>
+                    <h3 class="text-xl font-semibold mb-3">Vowel Combinations (Atiyadagi Thokpa)</h3>
                     <div class="bg-white p-4 rounded-lg shadow-sm border">
-                         <p><span class="font-bold text-lg">Apun</span> (for joining consonants): <span class="meetei-mayek-font text-2xl align-middle">꯭</span> <span class="font-mono text-xl bg-gray-200 px-2 py-1 rounded">Shift + -</span></p>
+                        <p class="text-gray-600">The following vowel sounds are formed by combining <span class="font-bold meetei-mayek-font">ꯑ (Shift+a)</span> with a vowel sign keystroke:</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 mt-4 text-center">
+                             <p class="p-2 bg-gray-100 rounded">ꯑ + ꯥ (a)</p>
+                             <p class="p-2 bg-gray-100 rounded">ꯑ + ꯦ (e)</p>
+                             <p class="p-2 bg-gray-100 rounded">ꯑ + ꯩ (E)</p>
+                             <p class="p-2 bg-gray-100 rounded">ꯑ + ꯣ (o)</p>
+                             <p class="p-2 bg-gray-100 rounded">ꯑ + ꯧ (O)</p>
+                             <p class="p-2 bg-gray-100 rounded">ꯑ + ꯪ (q)</p>
+                        </div>
                     </div>
                 </section>
             </div>
-             <section class="mt-8">
-                <h3 class="text-xl font-semibold mb-3">Vowel Combinations (Atiyadagi Thokpa)</h3>
-                 <div class="bg-white p-4 rounded-lg shadow-sm border">
-                    <p class="text-gray-600">The following vowel sounds are formed by combining <span class="font-bold meetei-mayek-font">ꯑ (Shift+a)</span> with a vowel sign keystroke:</p>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 mt-4 text-center">
-                         <p class="p-2 bg-gray-100 rounded">ꯑ + ꯥ (a)</p>
-                         <p class="p-2 bg-gray-100 rounded">ꯑ + ꯦ (e)</p>
-                         <p class="p-2 bg-gray-100 rounded">ꯑ + ꯩ (E)</p>
-                         <p class="p-2 bg-gray-100 rounded">ꯑ + ꯣ (o)</p>
-                         <p class="p-2 bg-gray-100 rounded">ꯑ + ꯧ (O)</p>
-                         <p class="p-2 bg-gray-100 rounded">ꯑ + ꯡ (q)</p>
-                    </div>
-                 </div>
-            </section>
         </main>
         
         <footer class="text-center mt-16 pt-6 border-t border-gray-200">
@@ -298,7 +355,7 @@
                 'Digit7': { normal: '꯷', shift: '&' }, 'Digit8': { normal: '꯸', shift: '*' },
                 'Digit9': { normal: '꯹', shift: '(' }, 'Digit0': { normal: '꯰', shift: ')' },
                 'Minus': { normal: '-', shift: '꯭' },
-                'KeyQ': { normal: 'ꯡ', shift: 'ꯛ' }, 'KeyW': { normal: 'ꯋ', shift: null },
+                'KeyQ': { normal: 'ꯪ', shift: 'ꯛ' }, 'KeyW': { normal: 'ꯋ', shift: null },
                 'KeyE': { normal: 'ꯦ', shift: 'ꯩ' }, 'KeyR': { normal: 'ꯔ', shift: null },
                 'KeyT': { normal: 'ꯇ', shift: 'ꯊ' }, 'KeyY': { normal: 'ꯌ', shift: 'ꯠ' },
                 'KeyU': { normal: 'ꯨ', shift: 'ꯎ' }, 'KeyI': { normal: 'ꯤ', shift: 'ꯏ' },
@@ -450,4 +507,5 @@
 
 </body>
 </html>
+
 
