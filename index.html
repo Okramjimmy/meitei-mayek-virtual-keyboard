@@ -211,7 +211,7 @@
             </div>
             <textarea id="text-editor" aria-label="Text editor" lang="mni-Mtei" placeholder="Start typing..." spellcheck="false" rows="2"></textarea>
             <div class="status">
-                <span id="count">0 characters</span>
+                <span><span id="count">0 characters</span> · <span id="total" title="Letters you have typed here, all time (stored in this browser)">0 typed in total</span></span>
                 <span id="notice" role="status"></span>
             </div>
         </section>
@@ -258,7 +258,8 @@
         </section>
     </main>
 
-    <footer>Designed &amp; Developed by <span>Okram Jimmy Singh</span></footer>
+    <footer>
+        <p id="visitors" hidden>Visitors: <b id="visitor-count">–</b></p>Designed &amp; Developed by <span>Okram Jimmy Singh</span></footer>
 </div>
 
 <script>
@@ -396,10 +397,29 @@
         $('layer-ext').setAttribute('aria-pressed', ext);
     }
 
+    /* ---------- visitor counter (counterapi.dev, one count per browser) ---------- */
+    (async () => {
+        const base = 'https://api.counterapi.dev/v1/meiteimayekkeyboard-okram/visitors';
+        try {
+            const first = !storage.get('mm-visited');
+            const res = await fetch(first ? base + '/up' : base);
+            const data = await res.json();
+            if (typeof data.count === 'number') {
+                $('visitor-count').textContent = data.count.toLocaleString();
+                $('visitors').hidden = false;
+                if (first) storage.set('mm-visited', '1');
+            }
+        } catch { /* offline or blocked: keep it hidden */ }
+    })();
+
     /* ---------- editing ---------- */
 
     // execCommand keeps the browser's undo history; setRangeText is the fallback
+    let typedTotal = Number(storage.get('mm-typed')) || 0;
+    const showTotal = () => { $('total').textContent = `${typedTotal.toLocaleString()} typed in total`; };
     function insert(text) {
+        typedTotal += [...text].filter((c) => /\p{L}|\p{M}/u.test(c)).length;
+        storage.set('mm-typed', typedTotal); showTotal();
         editor.focus({ preventScroll: true });
         if (!document.execCommand('insertText', false, text)) {
             editor.setRangeText(text, editor.selectionStart, editor.selectionEnd, 'end');
@@ -576,6 +596,8 @@
         clearTimeout(noticeTimer);
         noticeTimer = setTimeout(() => { $('notice').textContent = ''; }, 2500);
     }
+
+    showTotal();
 
     function updateCount() {
         const length = [...editor.value].length;
