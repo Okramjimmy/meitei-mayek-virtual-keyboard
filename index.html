@@ -120,7 +120,7 @@
             color: var(--text);
             padding: 16px 18px;
             font-family: var(--mm);
-            font-size: 1.15rem;
+            font-size: 1rem;
             line-height: 1.6;
         }
         textarea::placeholder { font-family: 'Inter', system-ui, sans-serif; font-size: 0.95rem; color: var(--muted); opacity: .8; }
@@ -182,7 +182,7 @@
             .key .latin { display: none; }
             .key.action { font-size: 0.65rem; }
             .key.narrow-hide { display: none; }
-            textarea { font-size: 1.05rem; }
+            textarea { font-size: 0.95rem; }
         }
     </style>
 </head>
@@ -625,11 +625,11 @@
         notify('Cleared — press Ctrl/⌘ + Z to undo');
     });
 
-    let size = Number(storage.get('mm-size')) || 0;
+    let size = Number(storage.get('mm-size2')) || 0;
     function resize(step) {
-        size = Math.min(2.8, Math.max(1, (size || parseFloat(getComputedStyle(editor).fontSize) / 16) + step));
+        size = Math.min(2.8, Math.max(0.7, (size || parseFloat(getComputedStyle(editor).fontSize) / 16) + step));
         editor.style.fontSize = `${size}rem`;
-        storage.set('mm-size', size);
+        storage.set('mm-size2', size);
     }
     $('size-down').addEventListener('click', () => resize(-0.2));
     $('size-up').addEventListener('click', () => resize(0.2));
