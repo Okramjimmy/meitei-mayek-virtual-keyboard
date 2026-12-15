@@ -112,7 +112,8 @@
         textarea {
             display: block;
             width: 100%;
-            min-height: 170px;
+            min-height: 96px;
+            max-height: 240px;
             resize: vertical;
             border: 0;
             background: transparent;
@@ -207,7 +208,7 @@
                 <button type="button" class="btn" id="clear-button">Clear</button>
                 <button type="button" class="btn primary" id="copy-button">Copy</button>
             </div>
-            <textarea id="text-editor" aria-label="Text editor" lang="mni-Mtei" placeholder="Start typing..." spellcheck="false"></textarea>
+            <textarea id="text-editor" aria-label="Text editor" lang="mni-Mtei" placeholder="Start typing..." spellcheck="false" rows="2"></textarea>
             <div class="status">
                 <span id="count">0 characters</span>
                 <span id="notice" role="status"></span>
@@ -317,6 +318,8 @@
 
     const $ = (id) => document.getElementById(id);
     const editor = $('text-editor');
+    const autoGrow = () => { editor.style.height = 'auto'; editor.style.height = Math.min(editor.scrollHeight, 240) + 'px'; };
+    editor.addEventListener('input', autoGrow);
     const keyboard = $('keyboard');
     const touch = window.matchMedia('(pointer: coarse)').matches;
 
