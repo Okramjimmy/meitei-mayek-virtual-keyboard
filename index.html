@@ -397,15 +397,16 @@
         $('layer-ext').setAttribute('aria-pressed', ext);
     }
 
-    /* ---------- visitor counter (counterapi.dev, one count per browser) ---------- */
+    /* ---------- visitor counter (abacus.jasoncameron.dev, one count per browser) ---------- */
     (async () => {
-        const base = 'https://api.counterapi.dev/v1/meiteimayekkeyboard-okram/visitors';
+        const base = 'https://abacus.jasoncameron.dev';
+        const path = 'meiteimayekkeyboard.okram.co.in/visits';
         try {
             const first = !storage.get('mm-visited');
-            const res = await fetch(first ? base + '/up' : base);
+            const res = await fetch(`${base}/${first ? 'hit' : 'get'}/${path}`);
             const data = await res.json();
-            if (typeof data.count === 'number') {
-                $('visitor-count').textContent = data.count.toLocaleString();
+            if (typeof data.value === 'number') {
+                $('visitor-count').textContent = data.value.toLocaleString();
                 $('visitors').hidden = false;
                 if (first) storage.set('mm-visited', '1');
             }
