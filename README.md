@@ -10,13 +10,15 @@ An interactive, web-based visual keyboard for typing in the Meetei Mayek (Manipu
 
 ## ✨ Features
 
--   **Two typing modes:** *Layout* (fixed key-to-letter map) and *Phonetic* (type Roman letters such as `k`, `ng`, `ou`, `k'`, based on [Lexilogos](https://www.lexilogos.com/keyboard/meitei.htm)), plus plain *English*.
--   **Complete character set:** all 56 letters, lonsum, vowel signs, symbols and 10 digits of the Unicode block U+ABC0–ABFF (the previously missing `ꯡ` NGOU LONSUM is now on `Shift+Z`).
--   **Character chart:** every character with its name, code point and shortcut key; click to insert.
--   **Real editing:** insertion at the caret, native undo/redo, Backspace/Enter/Tab, Ctrl/Cmd shortcuts no longer swallowed.
--   **Virtual keyboard:** tap keys on screen, sticky Shift, Caps Lock, apun / cheikhei / lum iyek / nung helper keys; the OS keyboard stays hidden on phones.
--   **Tools:** copy, clear, undo, download `.txt`, font size slider, autosaved draft, dark / light theme.
--   **Zero dependencies:** a single `index.html`, no build step (only Google Fonts for the Noto Sans Meetei Mayek font).
+-   **Complete character set:** Every character of the Unicode Meetei Mayek (`U+ABC0–U+ABF9`) and Meetei Mayek Extensions (`U+AAE0–U+AAF6`) blocks.
+-   **Interactive Visual Keyboard:** Clickable keys that mirror a physical keyboard, with a separate Extensions layer.
+-   **Character Chart:** All characters grouped by type, with names and key combinations. Click to insert.
+-   **Physical Keyboard Support:** Types at the cursor, and browser shortcuts such as copy and paste keep working.
+-   **Shift, Caps Lock and Alt/AltGr:** Access alternate characters, vowel signs and extension letters.
+-   **Bilingual Mode:** Switch between Meetei Mayek and English.
+-   **Editor tools:** Copy, clear, text size, character count and automatic saving in the browser.
+-   **Light and dark themes**, with a layout that fits phones.
+-   **Zero Installation:** A single HTML file. No build step.
 
 ## 🚀 Live Demo
 
@@ -29,41 +31,84 @@ You can try the keyboard live by opening the [Demo](https://meiteimayekkeyboard.
 3.  **Access Alternate Characters:**
     -   Hold the `Shift` key to temporarily access the upper characters on the keys.
     -   Press `Caps Lock` to lock the keyboard in the "shift" state.
-4.  **Pick a mode:** use the **Layout / Phonetic / English** switch above the editor.
-5.  **Copy Text:** Once you are done typing, click the **Copy** button to copy all the content from the text area to your clipboard.
+4.  **Extension letters:** Hold `Alt` / `Option` (or `AltGr`), or choose **Extensions** above the keyboard.
+5.  **Switch to English:** Use the **Meetei Mayek / English** toggle above the text area.
+6.  **Copy Text:** Click **Copy** to copy everything to your clipboard.
 
 ## ⌨️ Key Mappings
 
-### Layout mode (normal / Shift)
+The keyboard follows a phonetic mapping based on the QWERTY layout.
+
+### Main Characters (Consonants & Vowels)
+
+| Key | Normal Character | Shift Character |
+| :-- | :--------------: | :-------------: |
+| `Q` |        ꯪ         |        ꯛ         |
+| `W` |        ꯋ         |     *(none)*      |
+| `E` |        ꯦ         |        ꯩ         |
+| `R` |        ꯔ         |     *(none)*      |
+| `T` |        ꯇ         |        ꯊ         |
+| `Y` |        ꯌ         |        ꯠ         |
+| `U` |        ꯨ         |        ꯎ         |
+| `I` |        ꯤ         |        ꯏ         |
+| `O` |        ꯣ         |        ꯧ         |
+| `P` |        ꯄ         |        ꯞ         |
+| `A` |        ꯥ         |        ꯑ         |
+| `S` |        ꯁ         |     *(none)*      |
+| `D` |        ꯗ         |        ꯙ         |
+| `F` |        ꯐ         |     *(none)*      |
+| `G` |        ꯒ         |        ꯘ         |
+| `H` |        ꯍ         |        ꯢ         |
+| `J` |        ꯖ         |        ꯓ         |
+| `K` |        ꯀ         |        ꯈ         |
+| `L` |        ꯂ         |        ꯜ         |
+| `Z` |        ꯡ         |        ꯉ         |
+| `C` |        ꯆ         |     *(none)*      |
+| `B` |        ꯕ         |        ꯚ         |
+| `N` |        ꯅ         |        ꯟ         |
+| `M` |        ꯃ         |        ꯝ         |
+
+### Numbers & Symbols
+
+| Key     | Normal Character | Shift Character      |
+| :------ | :--------------: | :------------------: |
+| `1`     |        ꯱         |          !           |
+| `2`     |        ꯲         |          @           |
+| `3`     |        ꯳         |          #           |
+| `4`     |        ꯴         |          $           |
+| `5`     |        ꯵         |          %           |
+| `6`     |        ꯶         |          ^           |
+| `7`     |        ꯷         |          &           |
+| `8`     |        ꯸         |          *           |
+| `9`     |        ꯹         |          (           |
+| `0`     |        ꯰         |          )           |
+| `-`     |        -         | **Apun** (Consonant Joiner) `꯭` |
+| `\`     |        \         | **Cheikhei** (Full Stop) `꯫` |
+| `.`     |        ꯬         |          >           |
+
+### Extensions (hold `Alt` / `AltGr`)
 
 | Key | Normal | Shift | Key | Normal | Shift |
 | :-- | :----: | :---: | :-- | :----: | :---: |
-| `Q` | ꯪ | ꯛ | `A` | ꯥ | ꯑ |
-| `W` | ꯋ | – | `S` | ꯁ | – |
-| `E` | ꯦ | ꯩ | `D` | ꯗ | ꯙ |
-| `R` | ꯔ | – | `F` | ꯐ | – |
-| `T` | ꯇ | ꯊ | `G` | ꯒ | ꯘ |
-| `Y` | ꯌ | ꯠ | `H` | ꯍ | ꯢ |
-| `U` | ꯨ | ꯎ | `J` | ꯖ | ꯓ |
-| `I` | ꯤ | ꯏ | `K` | ꯀ | ꯈ |
-| `O` | ꯣ | ꯧ | `L` | ꯂ | ꯜ |
-| `P` | ꯄ | ꯞ | `Z` | ꯉ | ꯡ |
-| `X` | ꯭ (apun) | – | `C` | ꯆ | – |
-| `B` | ꯕ | ꯚ | `N` | ꯅ | ꯟ |
-| `M` | ꯃ | ꯝ | `.` | ꯬ (lum iyek) | `>` |
-| `\` | `\` | ꯫ (cheikhei) | `-` | `-` | ꯭ |
+| `E` | ꫠ | | `A` | ꫭ | ꫯ |
+| `O` | ꫡ | | `I` | ꫫ | |
+| `C` | ꫢ | | `U` | ꫬ | |
+| `N` | ꫣ | ꫨ | `W` | ꫮ | |
+| `T` | ꫤ | ꫥ | `H` | ꫵ | ꫱ |
+| `D` | ꫦ | ꫧ | `M` | ꫶ | |
+| `S` | ꫩ | ꫪ | `J` | ꫲ | |
+| `.` | ꫰ | | `R` | ꫳ | ꫴ |
 
-Digits `0-9` give ꯰-꯹ (Shift gives the usual symbols). Keys with no Meetei letter type normal Latin punctuation. Keys marked "–" use the normal letter with Shift.
+### Special Combinations
 
-### Phonetic mode
+-   **Final consonants (Lonsum):** Type a consonant, then `'`. For example `k` `'` gives `ꯛ`. Works for ꯀ ꯂ ꯃ ꯄ ꯅ ꯇ ꯉ ꯏ.
 
-| Type | Get | Type | Get |
-| :-- | :-: | :-- | :-: |
-| `k s l m p n c t` | ꯀ ꯁ ꯂ ꯃ ꯄ ꯅ ꯆ ꯇ | `K T P J G D B` | ꯈ ꯊ ꯐ ꯓ ꯘ ꯙ ꯚ |
-| `w y h r b j d g` | ꯋ ꯌ ꯍ ꯔ ꯕ ꯖ ꯗ ꯒ | `U I E` | ꯎ ꯏ ꯑ |
-| `ng` | ꯉ | `o i a e u` | ꯣ ꯤ ꯥ ꯦ ꯨ |
-| `ou` / `ei` | ꯧ / ꯩ | `M` | ꯪ |
-| `k' l' m' p' n' t' ng' i'` | ꯛ ꯜ ꯝ ꯞ ꯟ ꯠ ꯡ ꯢ | `x` / `\|` / `~` | ꯭ / ꯫ / ꯬ |
+-   **Apun (꯭):** To join two consonants, press `Shift` + `-`. This character is used to create consonant conjuncts (e.g., `ꯄ` + `꯭` + `ꯔ` = `ꯄ꯭ꯔ`).
+-   **Vowel Sounds (Atiyadagi Thokpa):** Independent vowel sounds are formed by first typing `ꯑ` (`Shift` + `A`) and then adding the desired vowel sign keystroke.
+    -   `ꯑ` + `ꯥ` (`a`)
+    -   `ꯑ` + `ꯦ` (`e`)
+    -   `ꯑ` + `ꯩ` (`E`)
+    -   ...and so on.
 
 ## 🛠️ Tech Stack
 
@@ -78,18 +123,18 @@ This is a static web project and requires no special setup.
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/Okramjimmy/meetei-mayek-keyboard.git
+    git clone https://github.com/Okramjimmy/meitei-mayek-virtual-keyboard.git
     ```
 2.  **Navigate to the directory:**
     ```bash
-    cd meetei-mayek-keyboard
+    cd meitei-mayek-virtual-keyboard
     ```
 3.  **Open the file:**
     Simply open the `index.html` file in your favorite web browser (e.g., Chrome, Firefox, Safari).
 
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/your-username/meetei-mayek-keyboard/issues).
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/Okramjimmy/meitei-mayek-virtual-keyboard/issues).
 
 1.  **Fork** the project.
 2.  Create your feature branch (`git checkout -b feature/AmazingFeature`).

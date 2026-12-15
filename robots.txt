@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meiteimayekkeyboard.okram.co.in/sitemap.xml
