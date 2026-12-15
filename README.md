@@ -10,13 +10,13 @@ An interactive, web-based visual keyboard for typing in the Meetei Mayek (Manipu
 
 ## ✨ Features
 
--   **Interactive Visual Keyboard:** Clickable keys on the screen that mirror a physical keyboard layout.
--   **Physical Keyboard Support:** Type directly using your computer's keyboard.
--   **Shift & Caps Lock Functionality:** Access alternate characters and vowel signs easily.
--   **Bilingual Mode:** Instantly switch between typing in Meetei Mayek and standard English (Latin script).
--   **Copy to Clipboard:** A convenient one-click button to copy the typed text.
--   **Responsive Design:** Works smoothly on desktops, tablets, and mobile devices.
--   **Zero Installation:** Runs directly in any modern web browser. No setup required.
+-   **Two typing modes:** *Layout* (fixed key-to-letter map) and *Phonetic* (type Roman letters such as `k`, `ng`, `ou`, `k'`, based on [Lexilogos](https://www.lexilogos.com/keyboard/meitei.htm)), plus plain *English*.
+-   **Complete character set:** all 56 letters, lonsum, vowel signs, symbols and 10 digits of the Unicode block U+ABC0–ABFF (the previously missing `ꯡ` NGOU LONSUM is now on `Shift+Z`).
+-   **Character chart:** every character with its name, code point and shortcut key; click to insert.
+-   **Real editing:** insertion at the caret, native undo/redo, Backspace/Enter/Tab, Ctrl/Cmd shortcuts no longer swallowed.
+-   **Virtual keyboard:** tap keys on screen, sticky Shift, Caps Lock, apun / cheikhei / lum iyek / nung helper keys; the OS keyboard stays hidden on phones.
+-   **Tools:** copy, clear, undo, download `.txt`, font size slider, autosaved draft, dark / light theme.
+-   **Zero dependencies:** a single `index.html`, no build step (only Google Fonts for the Noto Sans Meetei Mayek font).
 
 ## 🚀 Live Demo
 
@@ -29,75 +29,47 @@ You can try the keyboard live by opening the [Demo](https://meiteimayekkeyboard.
 3.  **Access Alternate Characters:**
     -   Hold the `Shift` key to temporarily access the upper characters on the keys.
     -   Press `Caps Lock` to lock the keyboard in the "shift" state.
-4.  **Switch to English:** Click the **EN** button at the top right of the text area to switch to English typing mode. Click **MM** to switch back to Meetei Mayek.
+4.  **Pick a mode:** use the **Layout / Phonetic / English** switch above the editor.
 5.  **Copy Text:** Once you are done typing, click the **Copy** button to copy all the content from the text area to your clipboard.
 
 ## ⌨️ Key Mappings
 
-The keyboard follows a phonetic mapping based on the QWERTY layout.
+### Layout mode (normal / Shift)
 
-### Main Characters (Consonants & Vowels)
+| Key | Normal | Shift | Key | Normal | Shift |
+| :-- | :----: | :---: | :-- | :----: | :---: |
+| `Q` | ꯪ | ꯛ | `A` | ꯥ | ꯑ |
+| `W` | ꯋ | – | `S` | ꯁ | – |
+| `E` | ꯦ | ꯩ | `D` | ꯗ | ꯙ |
+| `R` | ꯔ | – | `F` | ꯐ | – |
+| `T` | ꯇ | ꯊ | `G` | ꯒ | ꯘ |
+| `Y` | ꯌ | ꯠ | `H` | ꯍ | ꯢ |
+| `U` | ꯨ | ꯎ | `J` | ꯖ | ꯓ |
+| `I` | ꯤ | ꯏ | `K` | ꯀ | ꯈ |
+| `O` | ꯣ | ꯧ | `L` | ꯂ | ꯜ |
+| `P` | ꯄ | ꯞ | `Z` | ꯉ | ꯡ |
+| `X` | ꯭ (apun) | – | `C` | ꯆ | – |
+| `B` | ꯕ | ꯚ | `N` | ꯅ | ꯟ |
+| `M` | ꯃ | ꯝ | `.` | ꯬ (lum iyek) | `>` |
+| `\` | `\` | ꯫ (cheikhei) | `-` | `-` | ꯭ |
 
-| Key | Normal Character | Shift Character |
-| :-- | :--------------: | :-------------: |
-| `Q` |        ꯡ         |        ꯛ         |
-| `W` |        ꯋ         |     *(none)*      |
-| `E` |        ꯦ         |        ꯩ         |
-| `R` |        ꯔ         |     *(none)*      |
-| `T` |        ꯇ         |        ꯊ         |
-| `Y` |        ꯌ         |        ꯠ         |
-| `U` |        ꯨ         |        ꯎ         |
-| `I` |        ꯤ         |        ꯏ         |
-| `O` |        ꯣ         |        ꯧ         |
-| `P` |        ꯄ         |        ꯞ         |
-| `A` |        ꯥ         |        ꯑ         |
-| `S` |        ꯁ         |     *(none)*      |
-| `D` |        ꯗ         |        ꯙ         |
-| `F` |        ꯐ         |     *(none)*      |
-| `G` |        ꯒ         |        ꯘ         |
-| `H` |        ꯍ         |        ꯢ         |
-| `J` |        ꯖ         |        ꯓ         |
-| `K` |        ꯀ         |        ꯈ         |
-| `L` |        ꯂ         |        ꯜ         |
-| `Z` |     *(none)*     |        ꯉ         |
-| `C` |        ꯆ         |     *(none)*      |
-| `B` |        ꯕ         |        ꯚ         |
-| `N` |        ꯅ         |        ꯟ         |
-| `M` |        ꯃ         |        ꯝ         |
+Digits `0-9` give ꯰-꯹ (Shift gives the usual symbols). Keys with no Meetei letter type normal Latin punctuation. Keys marked "–" use the normal letter with Shift.
 
-### Numbers & Symbols
+### Phonetic mode
 
-| Key     | Normal Character | Shift Character      |
-| :------ | :--------------: | :------------------: |
-| `1`     |        ꯱         |          !           |
-| `2`     |        ꯲         |          @           |
-| `3`     |        ꯳         |          #           |
-| `4`     |        ꯴         |          $           |
-| `5`     |        ꯵         |          %           |
-| `6`     |        ꯶         |          ^           |
-| `7`     |        ꯷         |          &           |
-| `8`     |        ꯸         |          *           |
-| `9`     |        ꯹         |          (           |
-| `0`     |        ꯰         |          )           |
-| `-`     |        -         | **Apun** (Consonant Joiner) `꯭` |
-| `\`     |        \         | **Cheikhei** (Full Stop) `꯫` |
-| `.`     |        ꯬         |          >           |
-
-### Special Combinations
-
--   **Apun (꯭):** To join two consonants, press `Shift` + `-`. This character is used to create consonant conjuncts (e.g., `ꯄ` + `꯭` + `ꯔ` = `ꯄ꯭ꯔ`).
--   **Vowel Sounds (Atiyadagi Thokpa):** Independent vowel sounds are formed by first typing `ꯑ` (`Shift` + `A`) and then adding the desired vowel sign keystroke.
-    -   `ꯑ` + `ꯥ` (`a`)
-    -   `ꯑ` + `ꯦ` (`e`)
-    -   `ꯑ` + `ꯩ` (`E`)
-    -   ...and so on.
+| Type | Get | Type | Get |
+| :-- | :-: | :-- | :-: |
+| `k s l m p n c t` | ꯀ ꯁ ꯂ ꯃ ꯄ ꯅ ꯆ ꯇ | `K T P J G D B` | ꯈ ꯊ ꯐ ꯓ ꯘ ꯙ ꯚ |
+| `w y h r b j d g` | ꯋ ꯌ ꯍ ꯔ ꯕ ꯖ ꯗ ꯒ | `U I E` | ꯎ ꯏ ꯑ |
+| `ng` | ꯉ | `o i a e u` | ꯣ ꯤ ꯥ ꯦ ꯨ |
+| `ou` / `ei` | ꯧ / ꯩ | `M` | ꯪ |
+| `k' l' m' p' n' t' ng' i'` | ꯛ ꯜ ꯝ ꯞ ꯟ ꯠ ꯡ ꯢ | `x` / `\|` / `~` | ꯭ / ꯫ / ꯬ |
 
 ## 🛠️ Tech Stack
 
 -   **HTML5**
 -   **CSS3**
 -   **JavaScript (ES6+)**
--   **[Tailwind CSS](https://tailwindcss.com/)** - For styling and responsive design.
 -   **[Google Fonts](https://fonts.google.com/)** - Using `Inter` for UI and `Noto Sans Meetei Mayek` for script rendering.
 
 ## 💻 How to Run Locally

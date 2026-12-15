@@ -1,511 +1,480 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meitei Mayek Keyboard Layout</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Meetei+Mayek&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        .meetei-mayek-font {
-            font-family: 'Noto Sans Meetei Mayek', sans-serif;
-        }
-        #text-editor {
-             font-family: 'Noto Sans Meetei Mayek', sans-serif;
-             font-size: 1.5rem;
-             border: 1px solid #d1d5db;
-             border-radius: 0.5rem;
-             padding: 1rem 8rem 1rem 1rem; /* Add padding to avoid text going under buttons */
-             width: 100%;
-             box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.05);
-             transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        #text-editor:focus {
-            outline: none;
-            border-color: #3b82f6; /* blue-500 */
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-        }
-        .keyboard-container {
-            background-color: #f9fafb; /* gray-50 */
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            border: 1px solid #e5e7eb; /* gray-200 */
-            transition: opacity 0.3s, filter 0.3s;
-        }
-        .key-row {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 8px;
-            gap: 0.5vw; /* Use viewport width for responsive gaps */
-        }
-        .key {
-            display: grid;
-            grid-template-areas: "shift" "normal";
-            grid-template-rows: 1fr 1fr;
-            place-items: center;
-            font-family: monospace;
-            font-weight: 600;
-            color: #1f2937; /* gray-800 */
-            background-color: #ffffff;
-            border: 1px solid #d1d5db; /* gray-300 */
-            border-bottom-width: 4px;
-            border-radius: 0.5rem; /* rounded-lg */
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            margin: 0;
-            cursor: pointer;
-            transition: all 0.1s ease-in-out;
-            height: 65px;
-            flex: 1 1 0px;
-            min-width: 40px;
-            padding: 2px;
-            position: relative;
-        }
-        .key:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        .key.pressed {
-            transform: translateY(1px) scale(0.98);
-            border-bottom-width: 2px;
-            background-color: #dbeafe; /* blue-100 */
-            border-color: #3b82f6; /* blue-500 */
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meetei Mayek Virtual Keyboard</title>
+<meta name="description" content="Free online Meetei Mayek (Meitei / Manipuri) virtual keyboard with layout and phonetic typing, full character chart and one-click copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Meetei+Mayek:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6fb; --bg2: #e6ecf8; --panel: #ffffff; --panel2: #f3f5fa;
+  --text: #1b2433; --muted: #667085; --border: #d5dbe7;
+  --accent: #2f6df6; --accent-soft: #dbe6ff; --accent-text: #ffffff;
+  --key: #ffffff; --key-edge: #c3cbdb; --key-special: #dfe4ee; --key-dim: #8a94a8;
+  --shadow: 0 10px 30px -12px rgba(30,50,100,.25);
+  --mm: 'Noto Sans Meetei Mayek', 'Inter', sans-serif;
+}
+:root[data-theme="dark"] {
+  --bg: #0f141d; --bg2: #151c29; --panel: #1a2230; --panel2: #202a3b;
+  --text: #e7ecf5; --muted: #93a0b5; --border: #2b374c;
+  --accent: #5b8cff; --accent-soft: #223455; --accent-text: #0b1220;
+  --key: #232e42; --key-edge: #121926; --key-special: #2d3a52; --key-dim: #6d7b93;
+  --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: 'Inter', system-ui, sans-serif; color: var(--text);
+  background: linear-gradient(160deg, var(--bg), var(--bg2)) fixed; min-height: 100vh;
+  transition: background .2s, color .2s;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 40px; }
+header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+h1 { margin: 0; font-size: clamp(1.4rem, 3.5vw, 2.1rem); letter-spacing: -.02em; }
+h1 .mm { font-family: var(--mm); color: var(--accent); margin-right: .4em; }
+header p { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
+h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 16px; }
+.section { margin-top: 20px; }
 
-        .key .shift-val, .key .normal-val {
-            font-size: 1.5rem;
-            transition: all 0.1s ease-in-out;
-        }
+button { font: inherit; color: inherit; cursor: pointer; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--panel2); font-weight: 600; font-size: .88rem;
+  transition: transform .08s, background .15s, border-color .15s;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.btn.icon { padding: 8px 10px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-        .key .shift-val { grid-area: shift; color: #6b7280; font-size: 1.1rem; }
-        .key .normal-val { grid-area: normal; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.seg { display: inline-flex; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 3px; }
+.seg button { border: 0; background: transparent; padding: 7px 12px; border-radius: 9px; font-weight: 600; font-size: .86rem; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.size { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--muted); }
+.size input { width: 90px; accent-color: var(--accent); }
 
-        .key.shift-active .shift-val { font-size: 1.5rem; color: #1f2937; }
-        .key.shift-active .normal-val { font-size: 1.1rem; color: #6b7280; }
+#editor {
+  width: 100%; min-height: 150px; resize: vertical; padding: 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--panel); color: var(--text);
+  font-family: var(--mm); font-size: 1.6rem; line-height: 1.6;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.04);
+}
+#editor.latin { font-family: 'Inter', sans-serif; }
+#editor:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.status { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: .78rem; color: var(--muted); min-height: 1.2em; }
+#toast { color: #1f9d55; font-weight: 600; opacity: 0; transition: opacity .2s; }
+#toast.show { opacity: 1; }
 
-        .key .key-display {
-            position: absolute;
-            bottom: 4px;
-            right: 6px;
-            font-size: 0.75rem;
-            color: #4b5563;
-        }
-        
-        .key.special {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #d1d5db; /* gray-300 */
-            color: #374151; /* gray-700 */
-        }
-        .key.special.active {
-            background-color: #60a5fa; /* blue-400 */
-            border-color: #2563eb; /* blue-600 */
-            color: white;
-        }
-        .key.inactive {
-            background-color: #f3f4f6; /* gray-100 */
-            color: #9ca3af; /* gray-400 */
-            border-bottom-color: #e5e7eb; /* gray-200 */
-        }
-        
-        /* Proportional key widths using flex-grow */
-        .key[data-code="Backspace"] { flex-grow: 2; }
-        .key[data-code="Tab"] { flex-grow: 1.5; }
-        .key[data-code="Backslash"] { flex-grow: 1.5; }
-        .key[data-code="CapsLock"] { flex-grow: 2.2; }
-        .key[data-code="Enter"] { flex-grow: 2.2; }
-        .key[data-code="ShiftLeft"] { flex-grow: 2.5; }
-        .key[data-code="ShiftRight"] { flex-grow: 2.5; }
-        .key[data-code="Space"] { flex-grow: 10; }
+/* keyboard */
+#kb { margin-top: 14px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+#kb.disabled { opacity: .4; filter: grayscale(.8); pointer-events: none; }
+.row { display: flex; gap: clamp(3px, .6vw, 7px); margin-bottom: clamp(3px, .6vw, 7px); }
+.key {
+  position: relative; flex: 1 1 0; min-width: 0; height: clamp(46px, 7vw, 64px);
+  background: var(--key); border: 1px solid var(--key-edge); border-bottom-width: 3px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; padding: 0;
+  transition: transform .06s, background .1s, border-color .1s;
+}
+.key:hover { border-color: var(--accent); }
+.key.pressed, .key:active { transform: translateY(2px); border-bottom-width: 1px; background: var(--accent-soft); border-color: var(--accent); }
+.key .pri { font-family: var(--mm); font-size: clamp(1.1rem, 2.6vw, 1.6rem); line-height: 1; transition: font-size .1s, color .1s; }
+.key .sec { position: absolute; top: 3px; left: 5px; font-family: var(--mm); font-size: clamp(.6rem, 1.5vw, .85rem); color: var(--muted); line-height: 1; }
+.key .hint { position: absolute; bottom: 2px; right: 5px; font-size: .62rem; color: var(--key-dim); font-weight: 600; text-transform: lowercase; }
+.key.latin .pri { font-family: 'Inter', sans-serif; font-size: clamp(.85rem, 1.8vw, 1.05rem); color: var(--key-dim); }
+.key.shift-on .pri { font-size: clamp(.7rem, 1.6vw, .95rem); color: var(--muted); }
+.key.shift-on .sec { font-size: clamp(1.1rem, 2.6vw, 1.6rem); color: var(--text); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.key.shift-on.latin .sec { font-family: 'Inter', sans-serif; font-size: clamp(.85rem, 1.8vw, 1.05rem); color: var(--key-dim); }
+.key.shift-on .hint { display: none; }
+.key.sp { background: var(--key-special); font-size: .72rem; font-weight: 600; color: var(--muted); }
+.key.sp.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.key.w15 { flex-grow: 1.5; } .key.w2 { flex-grow: 2; } .key.w22 { flex-grow: 2.2; } .key.w25 { flex-grow: 2.6; } .key.space { flex-grow: 7; }
+.key.sym .pri { font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: var(--text); }
+.key.sym { flex-grow: 1.2; }
+.key.sym .hint { font-size: .55rem; }
+.kbnote { margin: 8px 2px 0; font-size: .78rem; color: var(--muted); }
 
-        /* Inactive keyboard for English mode */
-        #keyboard-wrapper.english-mode .keyboard-container {
-            opacity: 0.4;
-            pointer-events: none;
-            filter: grayscale(80%);
-        }
-        #text-editor.english-font {
-            font-family: 'Inter', sans-serif;
-        }
+/* chart */
+.group { margin-bottom: 18px; }
+.group h3 { margin: 0 0 8px; font-size: .85rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.group h3 small { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.cell {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 6px;
+  background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; transition: border-color .12s, transform .08s;
+}
+.cell:hover { border-color: var(--accent); transform: translateY(-1px); }
+.cell .ch { font-family: var(--mm); font-size: 1.7rem; line-height: 1.2; }
+.cell .nm { font-size: .64rem; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+.cell .cp { font-size: .6rem; color: var(--key-dim); font-family: ui-monospace, monospace; }
+.cell .ky { font-size: .62rem; color: var(--accent); font-weight: 700; }
 
-        /* Mobile Responsive Styles */
-        @media (max-width: 768px) {
-            .keyboard-container {
-                padding: 10px;
-            }
-            .key-row {
-                gap: 1vw;
-                margin-bottom: 6px;
-            }
-            .key {
-                height: 55px;
-                min-width: 20px;
-                border-bottom-width: 3px;
-                border-radius: 0.375rem;
-            }
-            .key .shift-val, .key .normal-val {
-                font-size: 1.1rem;
-            }
-            .key.shift-active .shift-val { font-size: 1.1rem; }
-            .key.shift-active .normal-val { font-size: 0.9rem; }
-            
-            .key .key-display {
-               display: none;
-            }
-            .key.special {
-                font-size: 0.65rem;
-                padding: 2px;
-            }
-            #text-editor {
-                font-size: 1.25rem;
-            }
-            h1 {
-                font-size: 1.75rem;
-            }
-            .container {
-                padding-left: 0.5rem;
-                padding-right: 0.5rem;
-            }
-        }
-    </style>
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.guide ul { margin: 0; padding-left: 1.1rem; line-height: 1.75; font-size: .9rem; }
+kbd { font-family: ui-monospace, monospace; background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: .85em; }
+.mmtxt { font-family: var(--mm); font-size: 1.15em; }
+.combo { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.combo button { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; font-family: var(--mm); font-size: 1.15rem; }
+.combo button:hover { border-color: var(--accent); }
+footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); }
+footer a { color: var(--accent); text-decoration: none; }
+
+@media (max-width: 760px) {
+  .two { grid-template-columns: 1fr; }
+  .wrap { padding: 14px 8px 32px; }
+  .card { padding: 10px; border-radius: 12px; }
+  .key .hint { display: none; }
+  .key.sp { font-size: .6rem; }
+  #editor { font-size: 1.35rem; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+}
+</style>
 </head>
-<body class="bg-gradient-to-br from-gray-50 to-blue-100 text-gray-800">
-
-    <div class="container mx-auto px-4 py-8 md:py-12 max-w-7xl">
-
-        <header class="text-center mb-10">
-            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 tracking-tight">Meetei Mayek Visual Keyboard</h1>
-            <p class="mt-3 text-lg text-gray-600">Use your physical keyboard or click the virtual keys to type.</p>
-        </header>
-
-        <main>
-            <!-- Text Editor -->
-            <div class="relative mb-8">
-                <textarea id="text-editor" rows="4" placeholder="Start typing..."></textarea>
-                <div class="absolute top-3 right-3 flex items-center gap-2">
-                    <button id="switch-lang-button" title="Switch to English" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-3 rounded-lg shadow-sm transition-all duration-200 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>
-                        <span id="lang-indicator-text">EN</span>
-                    </button>
-                    <button id="copy-button" title="Copy to clipboard" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                        <span>Copy</span>
-                    </button>
-                </div>
-                <span id="copy-feedback" class="absolute top-4 right-44 text-sm text-green-600 font-medium opacity-0 transition-opacity duration-300">Copied!</span>
-            </div>
-
-            <!-- Keyboard -->
-            <div id="keyboard-wrapper">
-                <div class="keyboard-container overflow-x-auto pb-4">
-                    <!-- Numbers Row -->
-                    <div class="key-row">
-                        <div class="key inactive" data-code="Backquote">`</div>
-                        <div class="key" data-code="Digit1"></div>
-                        <div class="key" data-code="Digit2"></div>
-                        <div class="key" data-code="Digit3"></div>
-                        <div class="key" data-code="Digit4"></div>
-                        <div class="key" data-code="Digit5"></div>
-                        <div class="key" data-code="Digit6"></div>
-                        <div class="key" data-code="Digit7"></div>
-                        <div class="key" data-code="Digit8"></div>
-                        <div class="key" data-code="Digit9"></div>
-                        <div class="key" data-code="Digit0"></div>
-                        <div class="key" data-code="Minus"></div>
-                        <div class="key inactive" data-code="Equal">=</div>
-                        <div class="key special" data-code="Backspace">Backspace</div>
-                    </div>
-                    <!-- Top Row -->
-                    <div class="key-row">
-                        <div class="key special" data-code="Tab">Tab</div>
-                        <div class="key" data-code="KeyQ"></div>
-                        <div class="key" data-code="KeyW"></div>
-                        <div class="key" data-code="KeyE"></div>
-                        <div class="key" data-code="KeyR"></div>
-                        <div class="key" data-code="KeyT"></div>
-                        <div class="key" data-code="KeyY"></div>
-                        <div class="key" data-code="KeyU"></div>
-                        <div class="key" data-code="KeyI"></div>
-                        <div class="key" data-code="KeyO"></div>
-                        <div class="key" data-code="KeyP"></div>
-                        <div class="key inactive" data-code="BracketLeft">[</div>
-                        <div class="key inactive" data-code="BracketRight">]</div>
-                        <div class="key" data-code="Backslash"></div>
-                    </div>
-                    <!-- Home Row -->
-                    <div class="key-row">
-                        <div class="key special" data-code="CapsLock">Caps Lock</div>
-                        <div class="key" data-code="KeyA"></div>
-                        <div class="key" data-code="KeyS"></div>
-                        <div class="key" data-code="KeyD"></div>
-                        <div class="key" data-code="KeyF"></div>
-                        <div class="key" data-code="KeyG"></div>
-                        <div class="key" data-code="KeyH"></div>
-                        <div class="key" data-code="KeyJ"></div>
-                        <div class="key" data-code="KeyK"></div>
-                        <div class="key" data-code="KeyL"></div>
-                        <div class="key inactive" data-code="Semicolon">;</div>
-                        <div class="key inactive" data-code="Quote">'</div>
-                        <div class="key special" data-code="Enter">Enter</div>
-                    </div>
-                    <!-- Bottom Row -->
-                    <div class="key-row">
-                        <div class="key special" data-code="ShiftLeft">Shift</div>
-                        <div class="key" data-code="KeyZ"></div>
-                        <div class="key inactive" data-code="KeyX">x</div>
-                        <div class="key" data-code="KeyC"></div>
-                        <div class="key inactive" data-code="KeyV">v</div>
-                        <div class="key" data-code="KeyB"></div>
-                        <div class="key" data-code="KeyN"></div>
-                        <div class="key" data-code="KeyM"></div>
-                        <div class="key inactive" data-code="Comma">,</div>
-                        <div class="key" data-code="Period"></div>
-                        <div class="key inactive" data-code="Slash">/</div>
-                        <div class="key special" data-code="ShiftRight">Shift</div>
-                    </div>
-                     <!-- Space Row -->
-                     <div class="key-row">
-                        <div class="key special" data-code="ControlLeft">Ctrl</div>
-                        <div class="key special" data-code="MetaLeft">Win</div>
-                        <div class="key special" data-code="AltLeft">Alt</div>
-                        <div class="key special" data-code="Space"></div>
-                        <div class="key special" data-code="AltRight">Alt</div>
-                        <div class="key special" data-code="">Fn</div>
-                        <div class="key special" data-code="ControlRight">Ctrl</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mappings & Info -->
-            <div class="mt-12 space-y-8">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <section>
-                        <h3 class="text-xl font-semibold mb-3">Legend</h3>
-                        <ul class="list-disc list-inside bg-white p-4 rounded-lg shadow-sm border h-full">
-                            <li>Large Character = Current active character</li>
-                            <li>Small Character = Inactive character (Press Shift or Caps Lock to switch)</li>
-                        </ul>
-                    </section>
-                    <section>
-                        <h3 class="text-xl font-semibold mb-3">Other Symbols</h3>
-                        <div class="bg-white p-4 rounded-lg shadow-sm border h-full flex items-center">
-                             <p><span class="font-bold text-lg">Apun</span> (for joining consonants): <span class="meetei-mayek-font text-2xl align-middle">꯭</span> <span class="font-mono text-xl bg-gray-200 px-2 py-1 rounded">Shift + -</span></p>
-                        </div>
-                    </section>
-                </div>
-                <section>
-                    <h3 class="text-xl font-semibold mb-3">Cheitap Mayek (Vowel Signs & Nung)</h3>
-                    <div class="bg-white p-4 rounded-lg shadow-sm border">
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center meetei-mayek-font text-2xl">
-                            <p class="p-2 bg-gray-100 rounded" title="Key: a">ꯥ</p>
-                            <p class="p-2 bg-gray-100 rounded" title="Key: e">ꯦ</p>
-                            <p class="p-2 bg-gray-100 rounded" title="Key: u">ꯨ</p>
-                            <p class="p-2 bg-gray-100 rounded" title="Key: i">ꯤ</p>
-                            <p class="p-2 bg-gray-100 rounded" title="Key: Shift+e">ꯩ</p>
-                            <p class="p-2 bg-gray-100 rounded" title="Key: o">ꯣ</p>
-                            <p class="p-2 bg-gray-100 rounded" title="Key: Shift+o">ꯧ</p>
-                            <p class="p-2 bg-gray-100 rounded" title="Key: q">ꯪ</p>
-                        </div>
-                    </div>
-                </section>
-                <section>
-                    <h3 class="text-xl font-semibold mb-3">Vowel Combinations (Atiyadagi Thokpa)</h3>
-                    <div class="bg-white p-4 rounded-lg shadow-sm border">
-                        <p class="text-gray-600">The following vowel sounds are formed by combining <span class="font-bold meetei-mayek-font">ꯑ (Shift+a)</span> with a vowel sign keystroke:</p>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 mt-4 text-center">
-                             <p class="p-2 bg-gray-100 rounded">ꯑ + ꯥ (a)</p>
-                             <p class="p-2 bg-gray-100 rounded">ꯑ + ꯦ (e)</p>
-                             <p class="p-2 bg-gray-100 rounded">ꯑ + ꯩ (E)</p>
-                             <p class="p-2 bg-gray-100 rounded">ꯑ + ꯣ (o)</p>
-                             <p class="p-2 bg-gray-100 rounded">ꯑ + ꯧ (O)</p>
-                             <p class="p-2 bg-gray-100 rounded">ꯑ + ꯪ (q)</p>
-                        </div>
-                    </div>
-                </section>
-            </div>
-        </main>
-        
-        <footer class="text-center mt-16 pt-6 border-t border-gray-200">
-            <p class="text-gray-600">Designed & Developed by <span class="font-semibold text-blue-600">Okram Jimmy Singh</span></p>
-        </footer>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span class="mm">ꯃꯤꯇꯩ ꯃꯌꯦꯛ</span>Meetei Mayek Keyboard</h1>
+      <p>Type with your keyboard or tap the keys. Layout &amp; phonetic modes, every Unicode character included.</p>
     </div>
+    <button class="btn icon" id="theme" title="Toggle dark mode" aria-label="Toggle dark mode">🌓</button>
+  </header>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const textEditor = document.getElementById('text-editor');
-            const copyButton = document.getElementById('copy-button');
-            const copyFeedback = document.getElementById('copy-feedback');
-            const switchLangButton = document.getElementById('switch-lang-button');
-            const langIndicatorText = document.getElementById('lang-indicator-text');
-            const keyboardWrapper = document.getElementById('keyboard-wrapper');
+  <main>
+    <section class="card">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Input mode">
+          <button id="m-layout" aria-pressed="true" title="Fixed key-to-letter layout">Layout</button>
+          <button id="m-phonetic" aria-pressed="false" title="Type Roman letters, get Meetei Mayek (Lexilogos style)">Phonetic</button>
+          <button id="m-english" aria-pressed="false" title="Normal English typing">English</button>
+        </div>
+        <div class="tools">
+          <label class="size">Size <input type="range" id="size" min="18" max="64" value="26" aria-label="Font size"></label>
+          <button class="btn" id="undo" title="Undo">↶</button>
+          <button class="btn" id="clear">Clear</button>
+          <button class="btn" id="download">Download .txt</button>
+          <button class="btn primary" id="copy">Copy</button>
+        </div>
+      </div>
+      <textarea id="editor" rows="5" placeholder="ꯍꯥꯌꯨ… start typing" spellcheck="false" inputmode="none"></textarea>
+      <div class="status"><span id="count">0 characters</span><span id="toast" role="status">Copied!</span></div>
 
-            let currentLanguage = 'meetei'; // 'meetei' or 'english'
-            let isCapsLockOn = false;
+      <div id="kb" aria-label="Virtual keyboard"></div>
+      <p class="kbnote" id="kbnote"></p>
+    </section>
 
-            const keyMap = {
-                'Digit1': { normal: '꯱', shift: '!' }, 'Digit2': { normal: '꯲', shift: '@' },
-                'Digit3': { normal: '꯳', shift: '#' }, 'Digit4': { normal: '꯴', shift: '$' },
-                'Digit5': { normal: '꯵', shift: '%' }, 'Digit6': { normal: '꯶', shift: '^' },
-                'Digit7': { normal: '꯷', shift: '&' }, 'Digit8': { normal: '꯸', shift: '*' },
-                'Digit9': { normal: '꯹', shift: '(' }, 'Digit0': { normal: '꯰', shift: ')' },
-                'Minus': { normal: '-', shift: '꯭' },
-                'KeyQ': { normal: 'ꯪ', shift: 'ꯛ' }, 'KeyW': { normal: 'ꯋ', shift: null },
-                'KeyE': { normal: 'ꯦ', shift: 'ꯩ' }, 'KeyR': { normal: 'ꯔ', shift: null },
-                'KeyT': { normal: 'ꯇ', shift: 'ꯊ' }, 'KeyY': { normal: 'ꯌ', shift: 'ꯠ' },
-                'KeyU': { normal: 'ꯨ', shift: 'ꯎ' }, 'KeyI': { normal: 'ꯤ', shift: 'ꯏ' },
-                'KeyO': { normal: 'ꯣ', shift: 'ꯧ' }, 'KeyP': { normal: 'ꯄ', shift: 'ꯞ' },
-                'Backslash': { normal: '\\', shift: '꯫' },
-                'KeyA': { normal: 'ꯥ', shift: 'ꯑ' }, 'KeyS': { normal: 'ꯁ', shift: null },
-                'KeyD': { normal: 'ꯗ', shift: 'ꯙ' }, 'KeyF': { normal: 'ꯐ', shift: null },
-                'KeyG': { normal: 'ꯒ', shift: 'ꯘ' }, 'KeyH': { normal: 'ꯍ', shift: 'ꯢ' },
-                'KeyJ': { normal: 'ꯖ', shift: 'ꯓ' }, 'KeyK': { normal: 'ꯀ', shift: 'ꯈ' },
-                'KeyL': { normal: 'ꯂ', shift: 'ꯜ' },
-                'KeyZ': { normal: null, shift: 'ꯉ' }, 'KeyC': { normal: 'ꯆ', shift: null },
-                'KeyB': { normal: 'ꯕ', shift: 'ꯚ' }, 'KeyN': { normal: 'ꯅ', shift: 'ꯟ' },
-                'KeyM': { normal: 'ꯃ', shift: 'ꯝ' },
-                'Period': { normal: '꯬', shift: '>' },
-                'Space': { normal: ' ', shift: ' ' },
-            };
-            
-            function populateKeyboard() {
-                for (const [code, { normal, shift }] of Object.entries(keyMap)) {
-                    const keyElement = document.querySelector(`.key[data-code="${code}"]`);
-                    if (keyElement) {
-                        const keyDisplay = code.replace('Key', '').replace('Digit', '');
-                        keyElement.innerHTML = `
-                            <span class="shift-val meetei-mayek-font">${shift || ''}</span>
-                            <span class="normal-val meetei-mayek-font">${normal || ''}</span>
-                            <span class="key-display">${keyDisplay.length === 1 ? keyDisplay.toLowerCase() : ''}</span>
-                        `;
-                    }
-                }
-            }
+    <section class="section card">
+      <h2>All Meetei Mayek characters <small style="color:var(--muted);font-weight:400">— click to insert</small></h2>
+      <div id="chart"></div>
+    </section>
 
-            function updateKeyboardState(isShiftPressed) {
-                const useShiftMapping = isShiftPressed ^ isCapsLockOn;
-                document.querySelectorAll('.key[data-code]').forEach(keyElement => {
-                    if (useShiftMapping) {
-                        keyElement.classList.add('shift-active');
-                    } else {
-                        keyElement.classList.remove('shift-active');
-                    }
-                });
-            }
-            
-            populateKeyboard();
+    <section class="section two">
+      <div class="card guide">
+        <h2>Layout mode</h2>
+        <ul>
+          <li><kbd>Shift</kbd> / <kbd>Caps Lock</kbd> switch to the small corner character (lonsum, aspirates, extra vowels).</li>
+          <li><kbd>Q</kbd> <span class="mmtxt">ꯪ</span> nung · <kbd>Shift+Z</kbd> <span class="mmtxt">ꯡ</span> ngou lonsum · <kbd>X</kbd> <span class="mmtxt">꯭</span> apun iyek.</li>
+          <li><kbd>\</kbd> shift <span class="mmtxt">꯫</span> cheikhei · <kbd>.</kbd> <span class="mmtxt">꯬</span> lum iyek.</li>
+          <li>Keys with no letter fall back to normal Latin punctuation.</li>
+        </ul>
+      </div>
+      <div class="card guide">
+        <h2>Phonetic mode</h2>
+        <ul>
+          <li>Type Roman: <kbd>k s l m p n c t</kbd> → <span class="mmtxt">ꯀ ꯁ ꯂ ꯃ ꯄ ꯅ ꯆ ꯇ</span>. Capitals give <kbd>K T P J G D B</kbd> aspirates, <kbd>U I E</kbd> → <span class="mmtxt">ꯎ ꯏ ꯑ</span>.</li>
+          <li><kbd>ng</kbd> → <span class="mmtxt">ꯉ</span> · <kbd>ou</kbd> → <span class="mmtxt">ꯧ</span> · <kbd>ei</kbd> → <span class="mmtxt">ꯩ</span> · <kbd>M</kbd> → <span class="mmtxt">ꯪ</span> · <kbd>a</kbd> → <span class="mmtxt">ꯥ</span>.</li>
+          <li>Add <kbd>'</kbd> for lonsum: <kbd>k'</kbd> <span class="mmtxt">ꯛ</span> <kbd>l'</kbd> <span class="mmtxt">ꯜ</span> <kbd>m'</kbd> <span class="mmtxt">ꯝ</span> <kbd>p'</kbd> <span class="mmtxt">ꯞ</span> <kbd>n'</kbd> <span class="mmtxt">ꯟ</span> <kbd>t'</kbd> <span class="mmtxt">ꯠ</span> <kbd>ng'</kbd> <span class="mmtxt">ꯡ</span> <kbd>i'</kbd> <span class="mmtxt">ꯢ</span>.</li>
+          <li><kbd>x</kbd> apun · <kbd>|</kbd> cheikhei · <kbd>~</kbd> lum iyek · digits <kbd>0-9</kbd> → <span class="mmtxt">꯰-꯹</span>.</li>
+        </ul>
+      </div>
+    </section>
 
-            function handleKeyPress(code, isShiftPressed) {
-                if (code === 'CapsLock') {
-                    isCapsLockOn = !isCapsLockOn;
-                    document.querySelector('.key[data-code="CapsLock"]').classList.toggle('active', isCapsLockOn);
-                    updateKeyboardState(isShiftPressed);
-                    return;
-                }
-                
-                const keyInfo = keyMap[code];
-                if (keyInfo) {
-                    const useShift = isShiftPressed ^ isCapsLockOn;
-                    const char = useShift ? keyInfo.shift : keyInfo.normal;
-                    if (char) {
-                        textEditor.value += char;
-                    }
-                }
-            }
+    <section class="section card">
+      <h2>Atiya combinations <small style="color:var(--muted);font-weight:400">— independent vowels, click to insert</small></h2>
+      <div class="combo" id="combo"></div>
+    </section>
+  </main>
 
-            document.addEventListener('keydown', (event) => {
-                if (currentLanguage === 'english') return;
-                
-                const code = event.code;
-                const keyInfo = keyMap[code];
+  <footer>Designed &amp; developed by <strong>Okram Jimmy Singh</strong> · Key idea from <a href="https://www.lexilogos.com/keyboard/meitei.htm" target="_blank" rel="noopener">Lexilogos</a> phonetic input</footer>
+</div>
 
-                // Prevent default only for keys we are handling, to stop double characters
-                if (keyInfo || code === 'CapsLock') {
-                    event.preventDefault();
-                    handleKeyPress(code, event.getModifierState('Shift'));
-                } else if (code === 'Backspace') {
-                     event.preventDefault();
-                     textEditor.value = textEditor.value.slice(0, -1);
-                }
-                
-                if (code.startsWith('Shift')) updateKeyboardState(true);
-                
-                const virtualKey = document.querySelector(`.key[data-code="${code}"]`);
-                if (virtualKey) virtualKey.classList.add('pressed');
-            });
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const ed = $('editor'), kb = $('kb');
+  const isMM = c => c && c.codePointAt(0) >= 0xABC0 && c.codePointAt(0) <= 0xABFF;
 
-            document.addEventListener('keyup', (event) => {
-                const code = event.code;
-                 if (code.startsWith('Shift')) updateKeyboardState(false);
-                 
-                 const virtualKey = document.querySelector(`.key[data-code="${code}"]`);
-                if (virtualKey) virtualKey.classList.remove('pressed');
-            });
+  /* ---------- Character data (Unicode block U+ABC0–ABFF) ---------- */
+  const CH = [
+    ['Iyek Ipee — 18 original letters', 'ꯀ KOK,ꯁ SAM,ꯂ LAI,ꯃ MIT,ꯄ PA,ꯅ NA,ꯆ CHIL,ꯇ TIL,ꯈ KHOU,ꯉ NGOU,ꯊ THOU,ꯋ WAI,ꯌ YANG,ꯍ HUK,ꯎ UN,ꯏ I,ꯐ PHAM,ꯑ ATIYA'],
+    ['Lom Iyek — 9 added letters', 'ꯒ GOK,ꯓ JHAM,ꯔ RAI,ꯕ BA,ꯖ JIL,ꯗ DIL,ꯘ GHOU,ꯙ DHOU,ꯚ BHAM'],
+    ['Lonsum Iyek — final consonants', 'ꯛ KOK,ꯜ LAI,ꯝ MIT,ꯞ PA,ꯟ NA,ꯠ TIL,ꯡ NGOU,ꯢ I'],
+    ['Cheitap Iyek — vowel signs', 'ꯣ ONAP,ꯤ INAP,ꯥ ANAP,ꯦ YENAP,ꯧ SOUNAP,ꯨ UNAP,ꯩ CHEINAP,ꯪ NUNG'],
+    ['Symbols & punctuation', '꯫ CHEIKHEI,꯬ LUM IYEK,꯭ APUN IYEK'],
+    ['Cheising Iyek — digits', '꯰ 0,꯱ 1,꯲ 2,꯳ 3,꯴ 4,꯵ 5,꯶ 6,꯷ 7,꯸ 8,꯹ 9'],
+  ].map(([title, s]) => ({ title, items: s.split(',').map(x => { const [c, ...n] = x.split(' '); return { c, name: n.join(' ') }; }) }));
 
-            // Handle virtual keyboard clicks
-            document.querySelectorAll('.key[data-code]').forEach(key => {
-                key.addEventListener('mousedown', (event) => {
-                    if (currentLanguage === 'english') return;
-                    event.preventDefault();
-                    const code = key.getAttribute('data-code');
-                    if (code) {
-                        if(code === 'Backspace') {
-                            textEditor.value = textEditor.value.slice(0, -1);
-                        } else {
-                            handleKeyPress(code, isCapsLockOn);
-                        }
-                        key.classList.add('pressed');
-                        setTimeout(() => key.classList.remove('pressed'), 150);
-                    }
-                });
-            });
+  /* ---------- Layout mode: [normal, shift] ---------- */
+  const LATIN = {
+    Backquote:['`','~'], Digit1:['1','!'], Digit2:['2','@'], Digit3:['3','#'], Digit4:['4','$'], Digit5:['5','%'],
+    Digit6:['6','^'], Digit7:['7','&'], Digit8:['8','*'], Digit9:['9','('], Digit0:['0',')'], Minus:['-','_'], Equal:['=','+'],
+    BracketLeft:['[','{'], BracketRight:[']','}'], Backslash:['\\','|'], Semicolon:[';',':'], Quote:["'",'"'],
+    Comma:[',','<'], Period:['.','>'], Slash:['/','?'],
+  };
+  const LAYOUT = {
+    Digit1:['꯱','!'], Digit2:['꯲','@'], Digit3:['꯳','#'], Digit4:['꯴','$'], Digit5:['꯵','%'],
+    Digit6:['꯶','^'], Digit7:['꯷','&'], Digit8:['꯸','*'], Digit9:['꯹','('], Digit0:['꯰',')'],
+    Minus:['-','꯭'],
+    KeyQ:['ꯪ','ꯛ'], KeyW:['ꯋ',null], KeyE:['ꯦ','ꯩ'], KeyR:['ꯔ',null], KeyT:['ꯇ','ꯊ'], KeyY:['ꯌ','ꯠ'],
+    KeyU:['ꯨ','ꯎ'], KeyI:['ꯤ','ꯏ'], KeyO:['ꯣ','ꯧ'], KeyP:['ꯄ','ꯞ'], Backslash:['\\','꯫'],
+    KeyA:['ꯥ','ꯑ'], KeyS:['ꯁ',null], KeyD:['ꯗ','ꯙ'], KeyF:['ꯐ',null], KeyG:['ꯒ','ꯘ'], KeyH:['ꯍ','ꯢ'],
+    KeyJ:['ꯖ','ꯓ'], KeyK:['ꯀ','ꯈ'], KeyL:['ꯂ','ꯜ'],
+    KeyZ:['ꯉ','ꯡ'], KeyX:['꯭',null], KeyC:['ꯆ',null], KeyB:['ꯕ','ꯚ'], KeyN:['ꯅ','ꯟ'], KeyM:['ꯃ','ꯝ'],
+    Period:['꯬','>'],
+  };
 
-            // Language switcher
-            switchLangButton.addEventListener('click', () => {
-                if (currentLanguage === 'meetei') {
-                    currentLanguage = 'english';
-                    langIndicatorText.textContent = 'MM';
-                    switchLangButton.title = 'Switch to Meitei Mayek';
-                    textEditor.classList.add('english-font');
-                    keyboardWrapper.classList.add('english-mode');
-                    textEditor.placeholder = "Now typing in English...";
-                } else {
-                    currentLanguage = 'meetei';
-                    langIndicatorText.textContent = 'EN';
-                    switchLangButton.title = 'Switch to English';
-                    textEditor.classList.remove('english-font');
-                    keyboardWrapper.classList.remove('english-mode');
-                    textEditor.placeholder = "Start typing...";
-                }
-            });
+  /* ---------- Phonetic mode (Lexilogos-style) ---------- */
+  const PH = {
+    k:'ꯀ', s:'ꯁ', l:'ꯂ', m:'ꯃ', p:'ꯄ', n:'ꯅ', c:'ꯆ', t:'ꯇ', K:'ꯈ', ng:'ꯉ', T:'ꯊ', w:'ꯋ', y:'ꯌ', h:'ꯍ',
+    U:'ꯎ', I:'ꯏ', P:'ꯐ', E:'ꯑ', g:'ꯒ', J:'ꯓ', r:'ꯔ', b:'ꯕ', j:'ꯖ', d:'ꯗ', G:'ꯘ', D:'ꯙ', B:'ꯚ',
+    o:'ꯣ', i:'ꯤ', a:'ꯥ', A:'ꯥ', e:'ꯦ', ou:'ꯧ', u:'ꯨ', ei:'ꯩ', M:'ꯪ',
+    "k'":'ꯛ', "l'":'ꯜ', "m'":'ꯝ', "p'":'ꯞ', "n'":'ꯟ', "t'":'ꯠ', "ng'":'ꯡ', "i'":'ꯢ',
+    x:'꯭', '|':'꯫', '~':'꯬',
+    0:'꯰', 1:'꯱', 2:'꯲', 3:'꯳', 4:'꯴', 5:'꯵', 6:'꯶', 7:'꯷', 8:'꯸', 9:'꯹',
+  };
 
-            copyButton.addEventListener('click', () => {
-                const textToCopy = textEditor.value;
-                if (textToCopy) {
-                    textEditor.select();
-                    try {
-                        document.execCommand('copy');
-                        copyFeedback.style.opacity = '1';
-                        copyButton.querySelector('span').textContent = 'Copied';
-                        setTimeout(() => {
-                            copyFeedback.style.opacity = '0';
-                            copyButton.querySelector('span').textContent = 'Copy';
-                        }, 2000);
-                    } catch (err) {
-                        console.error('Failed to copy text: ', err);
-                    }
-                    window.getSelection().removeAllRanges();
-                }
-            });
-        });
-    </script>
+  /* ---------- State ---------- */
+  let mode = 'layout', caps = false, shiftHeld = false, shiftSticky = false, last = null;
+  const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 
+  /* ---------- Editor helpers ---------- */
+  function insert(text) {
+    ed.focus();
+    if (!document.execCommand('insertText', false, text)) ed.setRangeText(text, ed.selectionStart, ed.selectionEnd, 'end');
+    afterEdit();
+  }
+  function del() { ed.focus(); if (!document.execCommand('delete')) { const s = ed.selectionStart; if (ed.selectionEnd > s) ed.setRangeText('', s, ed.selectionEnd, 'end'); else if (s > 0) ed.setRangeText('', s - 1, s, 'end'); } afterEdit(); }
+  function afterEdit() { $('count').textContent = [...ed.value].length + ' characters'; store.set('mm-text', ed.value); }
+
+  function phonetic(ch) {
+    ed.focus();
+    const pos = ed.selectionStart, collapsed = pos === ed.selectionEnd;
+    if (last && collapsed && pos === last.end && PH[last.roman + ch]) {
+      const out = PH[last.roman + ch];
+      for (let i = 0; i < last.out.length; i++) del();   // backspace works on combining signs; selections snap to clusters
+      insert(out);
+      last = { roman: last.roman + ch, out, end: ed.selectionStart };
+    } else if (PH[ch]) {
+      insert(PH[ch]);
+      last = { roman: ch, out: PH[ch], end: ed.selectionStart };
+    } else { insert(ch); last = null; }
+  }
+
+  const letterKey = c => /^Key[A-Z]$/.test(c);
+  function typeKey(code, shift) {
+    if (mode === 'phonetic') {
+      const base = letterKey(code) ? code[3].toLowerCase() : LATIN[code][0];
+      const upper = letterKey(code) ? code[3] : LATIN[code][1];
+      const useShift = letterKey(code) ? (shift !== caps) : shift;
+      phonetic(useShift ? upper : base); return;
+    }
+    last = null;
+    const useShift = letterKey(code) ? (shift !== caps) : shift;
+    const m = LAYOUT[code];
+    let ch;
+    if (m) ch = (useShift && m[1]) ? m[1] : m[0];
+    else if (LATIN[code]) ch = LATIN[code][useShift ? 1 : 0];
+    else ch = useShift ? code[3] : code[3].toLowerCase();
+    insert(ch);
+  }
+
+  /* ---------- Keyboard rendering ---------- */
+  const ROWS = [
+    ['Backquote','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0','Minus','Equal','Backspace'],
+    ['Tab','KeyQ','KeyW','KeyE','KeyR','KeyT','KeyY','KeyU','KeyI','KeyO','KeyP','BracketLeft','BracketRight','Backslash'],
+    ['CapsLock','KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK','KeyL','Semicolon','Quote','Enter'],
+    ['ShiftLeft','KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','KeyM','Comma','Period','Slash','ShiftRight'],
+    ['Apun','Cheikhei','LumIyek','Space','Nung'],
+  ];
+  const SPECIAL = { Backspace:['⌫ Back','w2'], Tab:['Tab','w15'], CapsLock:['Caps','w22'], Enter:['Enter ⏎','w22'], ShiftLeft:['Shift','w25'], ShiftRight:['Shift','w25'] };
+  const SYM = { Apun:['꯭','apun'], Cheikhei:['꯫','cheikhei'], LumIyek:['꯬','lum'], Nung:['ꯪ','nung'] };
+
+  function labels(code) {
+    // returns {pri, sec, hint, latin}
+    const isL = letterKey(code), L = isL ? code[3] : '';
+    if (mode === 'phonetic') {
+      if (isL) {
+        const lo = PH[L.toLowerCase()], up = PH[L];
+        return { pri: lo || L.toLowerCase(), sec: up && up !== lo ? up : (lo ? '' : L), hint: L.toLowerCase() + (up && up !== lo ? ' ' + L : ''), latin: !lo };
+      }
+      const [a, b] = LATIN[code]; const pa = PH[a] || a, pb = PH[b];
+      return { pri: pa, sec: pb || b, hint: '', latin: !PH[a] && !isMM(pa) };
+    }
+    const m = LAYOUT[code];
+    if (m) return { pri: m[0], sec: m[1] || '', hint: isL ? L.toLowerCase() : '', latin: !isMM(m[0]) };
+    if (isL) return { pri: L.toLowerCase(), sec: L, hint: '', latin: true };
+    return { pri: LATIN[code][0], sec: LATIN[code][1], hint: '', latin: true };
+  }
+
+  function build() {
+    kb.innerHTML = '';
+    ROWS.forEach(r => {
+      const row = document.createElement('div'); row.className = 'row';
+      r.forEach(code => {
+        const k = document.createElement('button'); k.type = 'button'; k.className = 'key'; k.dataset.code = code; k.tabIndex = -1;
+        if (SPECIAL[code]) { k.classList.add('sp', SPECIAL[code][1]); k.textContent = SPECIAL[code][0]; k.setAttribute('aria-label', code); }
+        else if (code === 'Space') { k.classList.add('sp', 'space'); k.textContent = 'Space'; }
+        else if (SYM[code]) { k.classList.add('sym'); k.innerHTML = '<span class="pri"></span><span class="hint"></span>'; k.querySelector('.pri').textContent = SYM[code][0]; k.querySelector('.hint').textContent = SYM[code][1]; }
+        else {
+          const l = labels(code);
+          k.innerHTML = '<span class="sec"></span><span class="pri"></span><span class="hint"></span>';
+          k.querySelector('.sec').textContent = l.sec; k.querySelector('.pri').textContent = l.pri; k.querySelector('.hint').textContent = l.hint;
+          if (l.latin) k.classList.add('latin');
+        }
+        row.appendChild(k);
+      });
+      kb.appendChild(row);
+    });
+    refreshShift();
+  }
+
+  function refreshShift() {
+    const sh = shiftHeld || shiftSticky;
+    kb.querySelectorAll('.key').forEach(k => {
+      const c = k.dataset.code;
+      if (c === 'CapsLock') { k.classList.toggle('on', caps); return; }
+      if (c.startsWith('Shift')) { k.classList.toggle('on', sh); return; }
+      if (SPECIAL[c] || c === 'Space' || SYM[c]) return;
+      k.classList.toggle('shift-on', letterKey(c) ? (sh !== caps) : sh);
+    });
+  }
+
+  function press(code) {
+    if (code === 'CapsLock') { caps = !caps; refreshShift(); return; }
+    if (code.startsWith('Shift')) { shiftSticky = !shiftSticky; refreshShift(); return; }
+    last = code === 'Space' ? null : last;
+    if (code === 'Backspace') { last = null; del(); return; }
+    if (code === 'Enter') { last = null; insert('\n'); return; }
+    if (code === 'Tab') { last = null; insert('\t'); return; }
+    if (code === 'Space') { insert(' '); return; }
+    if (SYM[code]) { last = null; insert(SYM[code][0]); return; }
+    typeKey(code, shiftSticky);
+    if (shiftSticky) { shiftSticky = false; refreshShift(); }
+  }
+
+  kb.addEventListener('mousedown', e => e.preventDefault()); // keep editor focus
+  kb.addEventListener('pointerdown', e => {
+    const k = e.target.closest('.key'); if (!k || mode === 'english') return;
+    e.preventDefault(); press(k.dataset.code);
+    k.classList.add('pressed'); setTimeout(() => k.classList.remove('pressed'), 120);
+  });
+
+  /* ---------- Physical keyboard ---------- */
+  document.addEventListener('keydown', e => {
+    if (e.code.startsWith('Shift')) { shiftHeld = true; refreshShift(); }
+    if (e.code === 'CapsLock') { caps = e.getModifierState('CapsLock'); refreshShift(); }
+    const vk = kb.querySelector(`.key[data-code="${e.code}"]`); if (vk) vk.classList.add('pressed');
+    if (mode === 'english' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    const t = e.target; if (t !== ed && t !== document.body && /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(t.tagName)) return;
+    const typable = letterKey(e.code) || LATIN[e.code];
+    if (typable) {
+      e.preventDefault();
+      if (mode === 'phonetic' && e.key.length === 1) phonetic(e.key); else typeKey(e.code, e.shiftKey);
+    }
+    else if (e.code === 'Space' && t !== ed) { e.preventDefault(); insert(' '); }
+    else if (e.code === 'Backspace' && t !== ed) { e.preventDefault(); del(); }
+    else if (e.code === 'Enter' && t !== ed) { e.preventDefault(); insert('\n'); }
+    if (['Space','Enter','Backspace','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code)) last = null;
+  });
+  document.addEventListener('keyup', e => {
+    if (e.code.startsWith('Shift')) { shiftHeld = e.shiftKey; refreshShift(); }
+    const vk = kb.querySelector(`.key[data-code="${e.code}"]`); if (vk) vk.classList.remove('pressed');
+  });
+  ed.addEventListener('mouseup', () => { last = null; });
+  ed.addEventListener('input', afterEdit);
+
+  /* ---------- Modes ---------- */
+  const NOTES = {
+    layout: 'Layout mode: the big character is active; the small corner character appears with Shift / Caps Lock.',
+    phonetic: 'Phonetic mode: type Roman letters (ng, ou, ei, k\' …). Capitals give the aspirated / alternate letters.',
+    english: 'English mode: normal typing, virtual keys are disabled.',
+  };
+  function setMode(m) {
+    mode = m; last = null; store.set('mm-mode', m);
+    ['layout', 'phonetic', 'english'].forEach(x => $('m-' + x).setAttribute('aria-pressed', x === m));
+    kb.classList.toggle('disabled', m === 'english');
+    ed.classList.toggle('latin', m === 'english');
+    ed.inputMode = m === 'english' ? 'text' : 'none';
+    $('kbnote').textContent = NOTES[m];
+    build();
+  }
+  ['layout', 'phonetic', 'english'].forEach(x => $('m-' + x).addEventListener('click', () => setMode(x)));
+
+  /* ---------- Chart & combos ---------- */
+  const keyFor = {};
+  Object.entries(LAYOUT).forEach(([code, [a, b]]) => {
+    const l = letterKey(code) ? code[3] : ({Backslash:'\\',Minus:'-',Period:'.'}[code] || code.replace('Digit', ''));
+    if (isMM(a) && !(a in keyFor)) keyFor[a] = l;
+    if (b && isMM(b) && !(b in keyFor)) keyFor[b] = '⇧' + l;
+  });
+  const chart = $('chart');
+  CH.forEach(g => {
+    const d = document.createElement('div'); d.className = 'group';
+    d.innerHTML = '<h3></h3><div class="grid"></div>'; d.querySelector('h3').textContent = g.title;
+    g.items.forEach(({ c, name }) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cell';
+      const cp = 'U+' + c.codePointAt(0).toString(16).toUpperCase();
+      b.title = `${name} · ${cp}`;
+      b.innerHTML = '<span class="ch"></span><span class="nm"></span><span class="cp"></span><span class="ky"></span>';
+      b.querySelector('.ch').textContent = c; b.querySelector('.nm').textContent = name;
+      b.querySelector('.cp').textContent = cp; b.querySelector('.ky').textContent = keyFor[c] ? 'key ' + keyFor[c] : '';
+      b.addEventListener('mousedown', e => e.preventDefault());
+      b.addEventListener('click', () => { last = null; insert(c); });
+      d.querySelector('.grid').appendChild(b);
+    });
+    chart.appendChild(d);
+  });
+  [['ꯑꯥ','ꯑ + ꯥ'],['ꯑꯦ','ꯑ + ꯦ'],['ꯑꯩ','ꯑ + ꯩ'],['ꯑꯣ','ꯑ + ꯣ'],['ꯑꯧ','ꯑ + ꯧ'],['ꯑꯤ','ꯑ + ꯤ'],['ꯑꯨ','ꯑ + ꯨ'],['ꯑꯪ','ꯑ + ꯪ']].forEach(([s, l]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.title = l;
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', () => { last = null; insert(s); });
+    $('combo').appendChild(b);
+  });
+
+  /* ---------- Toolbar ---------- */
+  $('copy').addEventListener('click', async () => {
+    if (!ed.value) return;
+    try { await navigator.clipboard.writeText(ed.value); } catch { ed.select(); document.execCommand('copy'); }
+    const t = $('toast'); t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1600);
+  });
+  $('clear').addEventListener('click', () => { ed.focus(); ed.select(); document.execCommand('delete'); last = null; afterEdit(); });
+  $('undo').addEventListener('mousedown', e => e.preventDefault());
+  $('undo').addEventListener('click', () => { ed.focus(); document.execCommand('undo'); afterEdit(); });
+  $('download').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ed.value], { type: 'text/plain;charset=utf-8' }));
+    a.download = 'meetei-mayek.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $('size').addEventListener('input', e => { ed.style.fontSize = e.target.value + 'px'; store.set('mm-size', e.target.value); });
+  $('theme').addEventListener('click', () => {
+    const d = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = d; store.set('mm-theme', d);
+  });
+
+  /* ---------- Init ---------- */
+  const th = store.get('mm-theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = th;
+  const sz = store.get('mm-size', '26'); $('size').value = sz; ed.style.fontSize = sz + 'px';
+  ed.value = store.get('mm-text', ''); afterEdit();
+  setMode(store.get('mm-mode', 'layout'));
+  if (matchMedia('(pointer:fine)').matches) ed.focus();
+})();
+</script>
 </body>
 </html>
-
-
